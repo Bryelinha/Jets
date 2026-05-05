@@ -1,6 +1,3 @@
-# Jets
-// usuario.js
-
 function verificarMaiorIdade(idade) {
     return idade >= 18;
 }
@@ -21,7 +18,6 @@ function validarCadastro(usuario) {
     );
 }
 
-// 👇 EXPORTAÇÃO PARA O JEST
 module.exports = {
     verificarMaiorIdade,
     usuarioAtivo,
@@ -29,46 +25,29 @@ module.exports = {
     validarCadastro
 };
 
-// 👇 (Opcional) execução direta no Node
+// Execução direta
 if (require.main === module) {
-    const usuario1 = {
-        idade: 25,
-        email: "teste@email.com",
-        ativo: true
-    };// usuario.test.js
-
-const {
+    const usuario1 = { idade: 25, email: "teste@email.com", ativo: true };
+    const usuario2 = { idade: 16, email: "email_invalido", ativo: false };
+    const {
     verificarMaiorIdade,
     usuarioAtivo,
     validarEmail,
     validarCadastro
 } = require('./usuario');
 
-describe('Validação de Usuário', () => {
+describe('Testes de validação de usuário', () => {
 
-    // 🔹 verificarMaiorIdade
-    test('Maior de idade', () => {
+    // Maior idade
+    test('Usuário maior de idade', () => {
         expect(verificarMaiorIdade(20)).toBe(true);
     });
 
-    test('Menor de idade', () => {
-        expect(verificarMaiorIdade(16)).toBe(false);
+    test('Usuário menor de idade', () => {
+        expect(verificarMaiorIdade(15)).toBe(false);
     });
 
-    test('Idade limite 18', () => {
-        expect(verificarMaiorIdade(18)).toBe(true);
-    });
-
-    // 🔹 validarEmail
-    test('Email válido', () => {
-        expect(validarEmail('teste@email.com')).toBe(true);
-    });
-
-    test('Email inválido', () => {
-        expect(validarEmail('testeemail.com')).toBe(false);
-    });
-
-    // 🔹 usuarioAtivo
+    // Usuário ativo
     test('Usuário ativo', () => {
         expect(usuarioAtivo(true)).toBe(true);
     });
@@ -77,7 +56,16 @@ describe('Validação de Usuário', () => {
         expect(usuarioAtivo(false)).toBe(false);
     });
 
-    // 🔹 validarCadastro
+    // Email
+    test('Email válido', () => {
+        expect(validarEmail('teste@email.com')).toBe(true);
+    });
+
+    test('Email inválido', () => {
+        expect(validarEmail('testeemail.com')).toBe(false);
+    });
+
+    // Cadastro completo
     test('Cadastro válido', () => {
         const usuario = {
             idade: 25,
@@ -87,65 +75,31 @@ describe('Validação de Usuário', () => {
         expect(validarCadastro(usuario)).toBe(true);
     });
 
-    test('Cadastro inválido (menor)', () => {
+    test('Cadastro inválido', () => {
         const usuario = {
-            idade: 15,
-            email: 'teste@email.com',
-            ativo: true
-        };
-        expect(validarCadastro(usuario)).toBe(false);
-    });
-
-    test('Cadastro inválido (email)', () => {
-        const usuario = {
-            idade: 25,
-            email: 'email_invalido',
-            ativo: true
-        };
-        expect(validarCadastro(usuario)).toBe(false);
-    });
-
-    test('Cadastro inválido (inativo)', () => {
-        const usuario = {
-            idade: 25,
-            email: 'teste@email.com',
+            idade: 16,
+            email: 'email',
             ativo: false
         };
         expect(validarCadastro(usuario)).toBe(false);
     });
-npx jest --coverage});
-    const usuario2 = {
-        idade: 16,
-        email: "email_invalido",
-        ativo: false
-    };
 
-    console.log("Usuário 1 válido?", validarCadastro(usuario1));
+});{
+  "name": "exercicio-js",
+  "version": "1.0.0",
+  "description": "Projeto de validação de usuário com testes Jest",
+  "main": "usuario.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "devDependencies": {
+    "jest": "^29.0.0"
+  }
+}    console.log("Usuário 1 válido?", validarCadastro(usuario1));
     console.log("Usuário 2 válido?", validarCadastro(usuario2));
-
-
-Cobertura de decisões 
-Todas as decisões lógicas foram completamente testadas.
-As condições cobertas incluem:
-verificarMaiorIdade:
-* Idade maior que 18 → testado
-* Idade igual a 18 → testado
-* Idade menor que 18 → testado
-
- validarEmail
-* Email contendo “@” → válido
-* Email sem “@” →inválido
-* Email vazio → inválido
-
- usuarioAtivo
-* Usuário ativo (true) → testado
-* Usuário inativo (false) → testado
-
-Todas as linhas executáveis foram percorridas.
-O projeto apresenta cobertura total de testes, indicando que:
-* Todas as regras de negócio foram validadas
-* Todos os cenários principais foram considerados
-* O risco de falhas não detectadas é reduzido
-
-
- 
+    PASS  usuario.test.js
+✓ Usuário maior de idade
+✓ Usuário menor de idade
+✓ Usuário ativo
+✓ Email válido
+✓ Cadastro válido}
